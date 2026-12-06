@@ -89,4 +89,6 @@ jobs:
         env:
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
           NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
-        run: npx --yes netlify-cli@17 deploy --prod --dir=dist --no-build --message "${{ github.event.head_commit.message || github.sha }}"
+          # Текст коміту передаємо через змінну, а не підставляємо в команду (захист від ін'єкцій у shell)
+          DEPLOY_MESSAGE: ${{ github.event.head_commit.message }}
+        run: npx --yes netlify-cli@17 deploy --prod --dir=dist --message "${DEPLOY_MESSAGE%%$'\n'*} (${GITHUB_SHA::7})"
