@@ -1,0 +1,183 @@
+{
+  "meta": {
+    "updated": "2026-12-01",
+    "currency": "UAH"
+  },
+  "courses": [
+    {
+      "id": "python-start",
+      "title": "Python Start",
+      "category": "programming",
+      "level": "beginner",
+      "ageMin": 12,
+      "ageMax": 14,
+      "pricePerMonth": 1200,
+      "durationMonths": 4,
+      "lessonsPerWeek": 2,
+      "interests": ["programming", "games"],
+      "summary": "Перша мова програмування: змінні, цикли, функції. Фінальний проєкт — текстова гра або Telegram-бот.",
+      "outcomes": ["Пишеш програми на Python", "Розумієш алгоритми й умови", "Створюєш власного Telegram-бота"],
+      "hit": false
+    },
+    {
+      "id": "python-pro",
+      "title": "Python Pro: дані та боти",
+      "category": "programming",
+      "level": "intermediate",
+      "ageMin": 14,
+      "ageMax": 17,
+      "pricePerMonth": 1500,
+      "durationMonths": 5,
+      "lessonsPerWeek": 2,
+      "interests": ["programming", "ai"],
+      "summary": "Робота з API, файлами та бібліотекою pandas. Аналізуємо реальні відкриті дані й будуємо графіки.",
+      "outcomes": ["Працюєш з API та JSON", "Аналізуєш дані в pandas", "Автоматизуєш рутинні задачі"],
+      "hit": false
+    },
+    {
+      "id": "ai-intro",
+      "title": "Вступ до штучного інтелекту",
+      "category": "ai",
+      "level": "beginner",
+      "ageMin": 12,
+      "ageMax": 17,
+      "pricePerMonth": 1400,
+      "durationMonths": 3,
+      "lessonsPerWeek": 2,
+      "interests": ["ai", "creative"],
+      "summary": "Як працюють ChatGPT, Gemini та Midjourney, що таке промпт і чому ШІ помиляється. Етика та безпека.",
+      "outcomes": ["Пишеш ефективні промпти", "Перевіряєш відповіді ШІ", "Знаєш межі та ризики ШІ"],
+      "hit": true
+    },
+    {
+      "id": "ml-neural",
+      "title": "Машинне навчання та нейромережі",
+      "category": "ai",
+      "level": "advanced",
+      "ageMin": 15,
+      "ageMax": 17,
+      "pricePerMonth": 1900,
+      "durationMonths": 6,
+      "lessonsPerWeek": 2,
+      "interests": ["ai", "programming"],
+      "summary": "Від лінійної регресії до власної нейромережі для розпізнавання зображень у Google Colab.",
+      "outcomes": ["Навчаєш моделі в scikit-learn", "Будуєш нейромережу в Keras", "Оцінюєш якість моделі"],
+      "hit": false
+    },
+    {
+      "id": "genai-creative",
+      "title": "Генеративний ШІ для творчості",
+      "category": "ai",
+      "level": "beginner",
+      "ageMin": 12,
+      "ageMax": 17,
+      "pricePerMonth": 1300,
+      "durationMonths": 3,
+      "lessonsPerWeek": 1,
+      "interests": ["creative", "design", "ai"],
+      "summary": "Створюємо ілюстрації, музику та короткі відео за допомогою ШІ і вчимося поважати авторське право.",
+      "outcomes": ["Генеруєш зображення і відео", "Будуєш промпт-стиль", "Збираєш творче портфоліо"],
+      "hit": true
+    },
+    {
+      "id": "web-dev",
+      "title": "Веб-розробка: HTML, CSS, JavaScript",
+      "category": "web",
+      "level": "beginner",
+      "ageMin": 13,
+      "ageMax": 17,
+      "pricePerMonth": 1400,
+      "durationMonths": 5,
+      "lessonsPerWeek": 2,
+      "interests": ["web", "programming", "design"],
+      "summary": "Верстаємо адаптивні сторінки з Tailwind CSS, додаємо інтерактивність на JavaScript і публікуємо сайт.",
+      "outcomes": ["Верстаєш адаптивні сайти", "Пишеш логіку на JavaScript", "Публікуєш проєкт на Netlify"],
+      "hit": false
+    },
+    {
+      "id": "uiux-figma",
+      "title": "UI/UX-дизайн у Figma",
+      "category": "design",
+      "level": "beginner",
+      "ageMin": 12,
+      "ageMax": 17,
+      "pricePerMonth": 1300,
+      "durationMonths": 4,
+      "lessonsPerWeek": 1,
+      "interests": ["design", "creative", "web"],
+      "summary": "Проєктуємо інтерфейси мобільних застосунків: від дослідження користувача до клікабельного прототипу.",
+      "outcomes": ["Робиш прототипи у Figma", "Знаєш основи UX-досліджень", "Створюєш дизайн-систему"],
+      "hit": false
+    },
+    {
+      "id": "gamedev-unity",
+      "title": "Розробка ігор на Unity",
+      "category": "games",
+      "level": "intermediate",
+      "ageMin": 13,
+      "ageMax": 17,
+      "pricePerMonth": 1700,
+      "durationMonths": 6,
+      "lessonsPerWeek": 2,
+      "interests": ["games", "programming", "creative"],
+      "summary": "Пишемо скрипти на C#, налаштовуємо фізику та анімацію, випускаємо власну 2D-гру.",
+      "outcomes": ["Програмуєш на C#", "Створюєш 2D-рівні", "Публікуєш гру на itch.io"],
+      "hit": false
+    },
+    {
+      "id": "cyber-safe",
+      "title": "Кібербезпека для підлітків",
+      "category": "security",
+      "level": "intermediate",
+      "ageMin": 14,
+      "ageMax": 17,
+      "pricePerMonth": 1500,
+      "durationMonths": 3,
+      "lessonsPerWeek": 1,
+      "interests": ["security", "programming"],
+      "summary": "Як влаштовані мережі, паролі та шифрування. Вчимося розпізнавати фішинг і захищати свої акаунти.",
+      "outcomes": ["Розумієш основи мереж", "Розпізнаєш фішинг і шахрайство", "Налаштовуєш захист акаунтів"],
+      "hit": false
+    }
+  ],
+  "categories": {
+    "programming": "Програмування",
+    "ai": "Штучний інтелект",
+    "web": "Веб-розробка",
+    "design": "Дизайн",
+    "games": "Геймдев",
+    "security": "Кібербезпека"
+  },
+  "levels": {
+    "beginner": "Початковий",
+    "intermediate": "Середній",
+    "advanced": "Просунутий"
+  },
+  "reviews": [
+    { "author": "Марта, 14 років", "course": "Генеративний ШІ для творчості", "text": "Зробила власний комікс з ілюстраціями, які згенерувала і доопрацювала сама. Тепер знаю, як писати промпти, щоб отримати потрібний стиль." },
+    { "author": "Олег, 16 років", "course": "Машинне навчання та нейромережі", "text": "Навчив нейромережу розпізнавати види листя. Ментор пояснював математику так, що стало зрозуміло навіть мені." },
+    { "author": "Софія, 13 років", "course": "Веб-розробка: HTML, CSS, JavaScript", "text": "За п'ять місяців зробила сайт для свого класу. Найбільше сподобалось, що він справді працює в інтернеті." },
+    { "author": "Денис, 15 років", "course": "Розробка ігор на Unity", "text": "Моя платформер-гра вже має 300 завантажень на itch.io. На заняттях ми розбирали помилки разом, а не просто копіювали код." },
+    { "author": "Ірина, мама учня", "course": "Python Start", "text": "Син перестав просто грати в ігри й почав їх створювати. Зручно, що вартість можна порахувати заздалегідь." }
+  ],
+  "team": [
+    { "name": "Андрій Коваль", "role": "Засновник, ментор з Python та ML", "bio": "8 років у data science, проводить хакатони для школярів." },
+    { "name": "Олена Гринь", "role": "Ментор з веб-розробки", "bio": "Front-end розробниця, авторка курсу з адаптивної верстки." },
+    { "name": "Максим Литвин", "role": "Ментор з геймдеву", "bio": "Інді-розробник, випустив три ігри у Steam." },
+    { "name": "Ірина Бойко", "role": "UX-дизайнерка, методистка", "bio": "Проєктує навчальні програми та стежить за якістю занять." }
+  ],
+  "faq": [
+    { "q": "Чи потрібен досвід програмування?", "a": "Ні. Для курсів початкового рівня достатньо вміти користуватися комп'ютером. Пройди тест інтересів, і він підкаже, з чого почати." },
+    { "q": "Як проходять заняття?", "a": "Онлайн у міні-групах до 8 учасників або індивідуально. Кожне заняття — 90 хвилин, з них приблизно 80% практики." },
+    { "q": "Чи можна змінити курс?", "a": "Так, протягом першого місяця можна безкоштовно перейти на інший курс того самого рівня." },
+    { "q": "Що потрібно для навчання?", "a": "Комп'ютер або ноутбук з браузером і стабільний інтернет. Усі інструменти, які ми використовуємо, мають безкоштовні тарифи." }
+  ],
+  "gallery": [
+    { "src": "assets/img/projects/telegram-bot.webp", "title": "Telegram-бот розкладу", "author": "Python Start" },
+    { "src": "assets/img/projects/neural-leaves.webp", "title": "Класифікатор листя", "author": "Машинне навчання" },
+    { "src": "assets/img/projects/platformer.webp", "title": "2D-платформер", "author": "Unity" },
+    { "src": "assets/img/projects/class-site.webp", "title": "Сайт класу", "author": "Веб-розробка" },
+    { "src": "assets/img/projects/ai-comic.webp", "title": "ШІ-комікс", "author": "Генеративний ШІ" },
+    { "src": "assets/img/projects/app-prototype.webp", "title": "Прототип застосунку", "author": "UI/UX у Figma" }
+  ]
+}

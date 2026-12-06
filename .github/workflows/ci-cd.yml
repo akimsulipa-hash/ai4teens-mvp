@@ -1,0 +1,92 @@
+# CI/CD: на кожен push у main — автотести, збірка і деплой на Netlify.
+# Pull request лише тестується і збирається, без деплою.
+#
+# Потрібні секрети репозиторію (Settings → Secrets and variables → Actions):
+#   NETLIFY_AUTH_TOKEN — персональний токен Netlify (User settings → Applications)
+#   NETLIFY_SITE_ID    — ідентифікатор сайту (Site configuration → Site details → Site ID)
+name: CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  SITE_URL: https://ai4teens-shulypa.netlify.app
+
+jobs:
+  test-and-build:
+    name: Тести та збірка
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Встановлення залежностей
+        run: npm install --no-audit --no-fund
+
+      - name: Автотести логіки (калькулятор, тест, валідація)
+        run: npm test
+
+      - name: Збірка сайту (HTML + Tailwind CSS)
+        run: npm run build
+
+      - name: Перевірка, що всі сторінки й дані на місці
+        run: |
+          for f in index courses quiz calculator about contacts 404 thanks; do
+            test -s "dist/$f.html" || { echo "Немає dist/$f.html"; exit 1; }
+          done
+          test -s dist/css/tailwind.css
+          node -e "JSON.parse(require('fs').readFileSync('dist/data.json','utf8'))"
+
+      - name: Валідація HTML (звіт, не блокує деплой)
+        run: npm run validate
+        continue-on-error: true
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: dist
+          retention-days: 7
+
+  deploy:
+    name: Деплой на Netlify
+    needs: test-and-build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: ${{ env.SITE_URL }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: dist
+
+      - name: Перевірка секретів
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+        run: |
+          if [ -z "$NETLIFY_AUTH_TOKEN" ] || [ -z "$NETLIFY_SITE_ID" ]; then
+            echo "::error::Додайте секрети NETLIFY_AUTH_TOKEN і NETLIFY_SITE_ID у налаштуваннях репозиторію."
+            exit 1
+          fi
+
+      - name: Публікація
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+        run: npx --yes netlify-cli@17 deploy --prod --dir=dist --no-build --message "${{ github.event.head_commit.message || github.sha }}"

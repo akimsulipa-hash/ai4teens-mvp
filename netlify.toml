@@ -1,0 +1,8 @@
+# Якщо сайт підключено до Netlify напряму через Git, Netlify збере його сам.
+# Основний шлях деплою — GitHub Actions (.github/workflows/ci-cd.yml).
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"

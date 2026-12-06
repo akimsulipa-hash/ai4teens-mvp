@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <!--@head {"title":"Про нас — AI4Teens","description":"Хто ми, як навчаємо та що створюють учні AI4Teens: галерея проєктів, команда менторів і відповіді на часті питання.","path":"/about.html","extraHead":"<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.36/dist/fancybox/fancybox.css\" crossorigin=\"anonymous\">\n  <script type=\"module\" src=\"js/about.js\"></script>"}-->
+</head>
+<body data-page="about">
+  <!--@header-->
+
+  <main id="main" class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <section class="grid items-center gap-10 lg:grid-cols-2" aria-labelledby="about-title">
+      <div>
+        <p class="eyebrow">Про нас</p>
+        <h1 id="about-title" class="section-title mt-2">Ми вчимо підлітків не боятися технологій, а створювати їх</h1>
+        <p class="mt-5 text-lg text-slate-600 dark:text-slate-300">AI4Teens з’явився як відповідь на просте питання: як пояснити штучний інтелект школяреві так, щоб він не просто користувався ChatGPT, а розумів, як той працює, де помиляється і як зробити щось своє.</p>
+        <p class="mt-4 text-slate-600 dark:text-slate-400">Ми поєднуємо короткі пояснення, практику в браузері та командні проєкти. Кожен модуль закінчується роботою, яку учень додає у своє портфоліо.</p>
+      </div>
+      <dl class="grid grid-cols-2 gap-4">
+        <div class="card p-6"><dt class="text-sm text-slate-500 dark:text-slate-400">Хвилин на заняття</dt><dd class="mt-1 font-heading text-3xl font-extrabold text-slate-900 dark:text-white">90</dd></div>
+        <div class="card p-6"><dt class="text-sm text-slate-500 dark:text-slate-400">Учнів у групі</dt><dd class="mt-1 font-heading text-3xl font-extrabold text-slate-900 dark:text-white">до 8</dd></div>
+        <div class="card p-6"><dt class="text-sm text-slate-500 dark:text-slate-400">Практики</dt><dd class="mt-1 font-heading text-3xl font-extrabold text-slate-900 dark:text-white">80%</dd></div>
+        <div class="card p-6"><dt class="text-sm text-slate-500 dark:text-slate-400">Вік учнів</dt><dd class="mt-1 font-heading text-3xl font-extrabold text-slate-900 dark:text-white">12–17</dd></div>
+      </dl>
+    </section>
+
+    <!-- Галерея проєктів (Fancybox через CDN) -->
+    <section class="mt-20" aria-labelledby="gallery-title">
+      <p class="eyebrow">Галерея</p>
+      <h2 id="gallery-title" class="section-title mt-2">Що створюють учні</h2>
+      <p class="mt-2 text-slate-600 dark:text-slate-400">Натисни на зображення, щоб відкрити його у збільшеному вигляді.</p>
+      <div id="gallery" class="mt-8 grid grid-cols-2 gap-4 md:grid-cols-3" aria-busy="true">
+        <div class="card aspect-[4/3] animate-pulse"></div>
+        <div class="card aspect-[4/3] animate-pulse"></div>
+        <div class="card aspect-[4/3] animate-pulse"></div>
+      </div>
+    </section>
+
+    <!-- Команда -->
+    <section class="mt-20" aria-labelledby="team-title">
+      <p class="eyebrow">Команда</p>
+      <h2 id="team-title" class="section-title mt-2">Ментори</h2>
+      <div id="team" class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4"></div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="mt-20" aria-labelledby="faq-title">
+      <p class="eyebrow">FAQ</p>
+      <h2 id="faq-title" class="section-title mt-2">Часті питання</h2>
+      <div id="faq" class="mt-8 space-y-3"></div>
+    </section>
+  </main>
+
+  <!--@footer-->
+  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.36/dist/fancybox/fancybox.umd.js" crossorigin="anonymous" defer></script>
+</body>
+</html>
