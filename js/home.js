@@ -17,7 +17,13 @@ function initSlider() {
     spaceBetween: 20,
     loop: true,
     autoHeight: false,
-    a11y: { enabled: true, prevSlideMessage: 'Попередній відгук', nextSlideMessage: 'Наступний відгук' },
+    a11y: {
+      enabled: true,
+      prevSlideMessage: 'Попередній відгук',
+      nextSlideMessage: 'Наступний відгук',
+      paginationBulletMessage: 'Перейти до відгуку {{index}}',
+      slideLabelMessage: 'Відгук {{index}} з {{slidesLength}}',
+    },
     keyboard: { enabled: true },
     pagination: { el: '.swiper-pagination', clickable: true },
     navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
@@ -36,10 +42,12 @@ async function render() {
     reviewsBox.innerHTML = (data.reviews || [])
       .map(
         (r) => `
-        <figure class="swiper-slide card h-auto p-6">
-          <blockquote class="text-slate-700 dark:text-slate-200">«${e(r.text)}»</blockquote>
-          <figcaption class="mt-4 text-sm"><span class="font-semibold text-slate-900 dark:text-white">${e(r.author)}</span><br><span class="text-slate-500 dark:text-slate-400">${e(r.course)}</span></figcaption>
-        </figure>`
+        <div class="swiper-slide h-auto">
+          <figure class="card h-full p-6">
+            <blockquote class="text-slate-700 dark:text-slate-200">«${e(r.text)}»</blockquote>
+            <figcaption class="mt-4 text-sm"><span class="font-semibold text-slate-900 dark:text-white">${e(r.author)}</span><br><span class="text-slate-500 dark:text-slate-400">${e(r.course)}</span></figcaption>
+          </figure>
+        </div>`
       )
       .join('');
 

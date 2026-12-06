@@ -98,4 +98,9 @@
 .reviews-slider {
   --swiper-theme-color: var(--color-brand-500);
   --swiper-navigation-size: 28px;
+  /* Більші «крапки» з проміжками: ціль дотику ≥ 24 px (WCAG 2.2, Lighthouse) */
+  --swiper-pagination-bullet-size: 12px;
+  --swiper-pagination-bullet-horizontal-gap: 8px;
+  --swiper-pagination-bullet-inactive-color: var(--color-slate-500);
+  --swiper-pagination-bullet-inactive-opacity: 0.6;
 }
